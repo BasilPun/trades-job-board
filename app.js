@@ -6,6 +6,9 @@ import mysql2 from 'mysql2';
 import dotenv from 'dotenv';
 dotenv.config();
 
+// Import express-session
+import session from 'express-session';
+
 // city and state data
 import {getCitiesOfState} from '@countrystatecity/countries';
 
@@ -21,11 +24,27 @@ const pool = mysql2.createPool({
 const app = express();
 const PORT = 3010;
 
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: { maxAge: 1000 * 60 * 60 }
+}));
+
 app.use(express.static(`public`));
 //Allow access of form data from req.body
 app.use(express.urlencoded({extended: true}));
 //set view engine to ejs
 app.set('view engine', 'ejs');
+
+// Function to assist hiding the admin and add-job page
+function requireLogin(req, res, next) {
+    if (req.session.loggedIn) {
+        next();
+    } else {
+        res.redirect('/login');
+    }
+}
 
 
 app.get('/', (req, res) =>{
@@ -38,14 +57,39 @@ app.get('/trades', (req, res) => {
 })
 
 app.get('/login', (req, res) =>{
-    res.render('login');
+    res.render('login', { error: null });
 });
 
-app.get('/signup', (req, res) =>{
-    res.render('signup');
+app.post('/login', (req, res) => {
+ 
+    // Get the values the user typed into the form
+    const username = req.body.username;
+    const password = req.body.password;
+ 
+    // Compare them to the username and password stored in .env
+    if (username === process.env.ADMIN_USER &&
+        password === process.env.ADMIN_PASSWORD) {
+ 
+        // Correct! Remember that this user is logged in
+        req.session.loggedIn = true;
+ 
+        // Send them to the admin page
+        res.redirect('/add-job');
+    } else {
+        // Wrong username or password - show the form again with an error
+        // Note: we don't say WHICH one was wrong. That would give an
+        // attacker a hint (e.g., "the username is right, keep guessing").
+        res.render('login', { error: 'Invalid username or password.' });
+    }
 });
 
-app.get('/add-job', async(req, res) =>{
+app.get('/logout', (req, res) => {
+    req.session.destroy(() => {
+        res.redirect('/login');
+    });
+});
+
+app.get('/add-job', requireLogin, async(req, res) =>{
     const states = "WA";
     const wa_cities = await getCitiesOfState('US', 'WA');
 
@@ -112,7 +156,7 @@ app.post('/login', (req, res) =>{
 
 const loginInfo = [];
 
-app.get('/admin', async(req, res) =>{
+app.get('/admin', requireLogin, async(req, res) =>{
 
     try {
         const [jobs] = await pool.query('SELECT * FROM jobs ORDER BY timestamp DESC');

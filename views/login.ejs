@@ -6,6 +6,9 @@
     <link rel="stylesheet" href="/styles/login.css">
 </head>
 <body>
+    <% if (error) { %>
+        <p class="login-error"><%= error %></p>
+    <% } %>
     <main>
         <h1>Log in to your account</h1>
 
@@ -24,11 +27,6 @@
 
             <button type="submit" id="login-button" class="green-button">Login</button>
         </form>
-
-        <div class="signup-box">
-            <p>Don't have an account?</p>
-            <a href="/signup" class="green-button">Sign up</a>
-        </div>
     </main>
 </body>
 </html>
