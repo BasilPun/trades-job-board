@@ -44,7 +44,7 @@
                             <td> <%= job['company-name']%> </td>
                             <td><%= job['job-type']%></td>
                             <td>
-                                <%= job['end-date']%>
+                                <%= new Date(job['end-date']).toDateString() %>
                                 <% if (expiring_soon){ %>
                                     <p id = "expiring-soon-message">Expiring Soon!</p>
                                 <% } %>
