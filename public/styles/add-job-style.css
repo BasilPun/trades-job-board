@@ -27,9 +27,10 @@ main{
 #add-job-form{
     grid-area: form;
     display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
     grid-template-areas: 
     "trade-box trade-box trade-box"
-    "job-title-box company-name-box compensation-box"
+    "job-title-box job-title-box company-name-box"
     "job-desc-box job-desc-box job-desc-box"
     "date-box date-box date-box"
     "hours-box hours-box hours-box"
@@ -53,9 +54,6 @@ main{
     grid-area: company-name-box;
 }
 
-#compensation-box {
-    grid-area: compensation-box;
-}
 
 #job-desc-box {
     grid-area: job-desc-box;
@@ -97,7 +95,6 @@ main{
 
 #trade-box,
 #job-title-box,
-#company-name-box,
 #job-desc-box,
 #compensation-box,
 #job-state-box,

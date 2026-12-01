@@ -47,18 +47,18 @@ document.querySelector('#add-job-form').onsubmit = () =>{
     }
 
     //part-time / full-time 
-    let hour_type_selected = false;
-    let job_type = document.getElementsByName("job-type");
-    for (let i=0; i<job_type.length; i++) {
-        if(job_type[i].checked) {
-            hour_type_selected = true;
-        }
-    }
+    // let hour_type_selected = false;
+    // let job_type = document.getElementsByName("job-type");
+    // for (let i=0; i<job_type.length; i++) {
+    //     if(job_type[i].checked) {
+    //         hour_type_selected = true;
+    //     }
+    // }
 
-    if (!hour_type_selected) {
-        document.getElementById("err-hour-type").style.display = "block";
-        isValid = false;
-    }
+    // if (!hour_type_selected) {
+    //     document.getElementById("err-hour-type").style.display = "block";
+    //     isValid = false;
+    // }
 
     return isValid
 }
