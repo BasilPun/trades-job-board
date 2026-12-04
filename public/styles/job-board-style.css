@@ -34,10 +34,12 @@ h1 {
     color: white;
 }
 
-#job-table th, #job-table td {
+#job-table_wrapper th, #job-table_wrapper td {
     padding: 1rem;
     border-bottom: 1px solid #ccc;
     text-align: left;
+    min-width: 7rem;
+    overflow-wrap: normal;
 }
 
 /* Table sizing */
@@ -55,6 +57,7 @@ h1 {
     border: 1px solid black;
     border-radius: 0.5rem;
     text-decoration: none;
+    white-space: nowrap;
 }
 
 #job-table a:hover {
