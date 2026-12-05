@@ -9,11 +9,9 @@
 
 </head>
 <body>
-    <%- include('partials/header') %>
+    <%- include('partials/header', { bannerTitle: 'Choose Your Trade!' }) %>
     <main>
-        <h1>Choose Your Trade!</h1>
-        <p>Welcome to the GRC Trades Job board!</p>
-        <p>Click on your Specialty and browse Available Jobs!</p>
+        <p>Choose a specialization to browse job openings.</p>
         <div id = "trades-container">
             <a href="/job-board?trade=welding" class="green-button">Welding</a>
             <a href="/job-board?trade=automotive" class="green-button">Automotive</a>

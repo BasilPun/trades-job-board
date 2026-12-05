@@ -1,11 +1,18 @@
-/* 
+/*
 General Global Styling across different pages
 
-GRC Typograph Guide Indicates
+GRC Typography Guide
 https://www.greenriver.edu/campus/campus-resources/college-relations/branding-identity-guide/typography.html
-that IMPACT and ARIAL are the two non licensed fonts they use
 */
 
+/****** GRC colors ******/
+:root {
+    --gator-green: #6CB443;
+    --ever-green: #006225;
+    --sunrise-orange: #D14900;
+}
+
+/****** general text styling ******/
 body {
     font-family: Arial, sans-serif;
 }
@@ -27,12 +34,79 @@ header {
     padding: 1rem 50px;
     border-bottom: 1px solid black;
 }
-/* site name header */
+
+/* Green block for the logo and site name */
 .site-name {
-    font-size: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem;
+    background-color: var(--ever-green);
+    color: white;
+    font-size: 1.25rem;
     font-weight: bold;
     text-decoration: none;
-    color: green;
+}
+
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+/* Header links use the same class as the buttons below */
+header nav .green-button {
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    color: var(--ever-green);
+    font-weight: bold;
+}
+
+header nav .green-button:hover,
+header nav .green-button:focus-visible {
+    background-color: transparent;
+    color: var(--sunrise-orange);
+    text-decoration: underline;
+}
+
+/* Login and Add Job links in the header */
+#login,
+#add-job {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/****** banner stuff ******/
+.banner {
+    position: relative;
+}
+
+/* Dark-to-green tint behind the page title */
+.banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.7),
+        rgba(0, 98, 37, 0.55)
+    );
+}
+
+.banner-title {
+    position: absolute;
+    z-index: 1;
+    left: 1.5rem;
+    bottom: 1.25rem;
+    margin: 0;
+    padding-left: 0.75rem;
+    border-left: 4px solid var(--gator-green);
+    color: white;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    text-transform: capitalize;
 }
 
 .page-banner {
@@ -41,27 +115,10 @@ header {
     height: 220px;
     object-fit: cover;
     object-position: center 75%;
-    border-bottom: 4px solid #6CB443;
+    border-bottom: 4px solid var(--gator-green);
 }
 
-nav {
-    display: flex;
-    gap: 0.5rem;
-}
-/* login box styling */
-#login {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-/* Add-job styling */
-#add-job {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-
-
+/****** shared buttons and back links ******/
 .green-button {
     display: inline-block;
     padding: 0.5rem 1rem;
@@ -69,12 +126,19 @@ nav {
     border-radius: 0.5rem;
     cursor: pointer;
     color: white;
-    background-color: green;
+    background-color: var(--ever-green);
     text-decoration: none;
 }
 
 .green-button:hover {
     background-color: rgb(0, 56, 0);
+}
+
+.back-link {
+    align-self: flex-start;
+    color: var(--ever-green);
+    font-weight: bold;
+    text-underline-offset: 0.2em;
 }
 
 /****** footer stuff ******/
@@ -83,10 +147,19 @@ footer {
     padding: 1.5rem;
     border-top: 1px solid #ccc;
     margin-top: auto;
-} 
+}
 
-/* MOBILE */
+/****** mobile layout ******/
 @media (max-width: 768px) {
+    /* Stack Trades / Job / Board and shorten the banner */
+    .site-name span {
+        width: min-content;
+    }
+
+    .page-banner {
+        height: 130px;
+    }
+
     header,
     main #add-job-form,
     main #date-box,
@@ -107,6 +180,7 @@ footer {
         overflow-wrap: anywhere;
     }
 
+    /* Keep the forms inside the page on phones */
     main #add-job-form {
         margin: 1rem 0;
     }
@@ -121,14 +195,11 @@ footer {
         text-align: center;
     }
 
+    /* Keep sideways scrolling inside the table area */
     #job-table_wrapper,
     #admin-job-table_wrapper {
         width: 100%;
         min-width: 0;
         overflow-x: auto;
     }
-
-    .page-banner {
-    height: 130px;
-}
 }

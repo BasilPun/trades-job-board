@@ -14,15 +14,13 @@
     <link rel = "stylesheet" href = "/styles/job-board-style.css">
 </head>
 <body>
-    <%- include('partials/header') %>
+    <%- include('partials/header', { bannerTitle: `${selectedTrade} Job Board` }) %>
     <main>
-        <a href="/" class="green-button">← Back to Specializations</a>
-        <h1><span id = "capitalise"><%=selectedTrade%></span> Job Board</h1>
-
+        <a href="/" class="back-link">← Back to Specializations</a>
         <table id="job-table" class="display">
             <thead>
                 <tr>
-                    <th>Title</th>
+                    <th class="all">Title</th>
                     <th>Company</th>
                     <th>Type</th>
                     <th>Apply By</th>

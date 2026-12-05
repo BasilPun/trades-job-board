@@ -9,9 +9,9 @@
     <% if (error) { %>
         <p class="login-error"><%= error %></p>
     <% } %>
-    <main>
-        <h1>Log in to your account</h1>
 
+    <%- include('partials/header', { bannerTitle: 'Login' }) %>
+    <main>
         <form id="login-form" action="/login" method="post">
             <div class="login-username-container">
                 <label for="username">Username</label>

@@ -1,9 +1,19 @@
 <header>
-    <a class="site-name" href="/">Trades Job Board</a>
+    <a class="site-name" href="/">
+        <img src="/images/grc-logo-white-2602.png" alt="Green River College" width="96">
+        <span>Trades Job Board</span>
+    </a>
     <nav>
         <a href="/trades" class="green-button">Explore Trades</a>
         <a href="/login" id="login" class="green-button">Login</a>
         <a href="/add-job" id="add-job" class="green-button">Add Job</a>
     </nav>
 </header>
-<img class="page-banner" src="/images/banner.jpeg" alt="a forest trail on Green River Campus">
+
+<div class="banner">
+    <img class="page-banner" src="/images/banner.jpeg" alt="a forest trail on Green River Campus">
+
+    <% if (typeof bannerTitle !== 'undefined') { %>
+        <h1 class="banner-title"><%= bannerTitle %></h1>
+    <% } %>
+</div>
