@@ -51,7 +51,7 @@
                             </td>
                             <td><%= job['job-location']%></td>
                             <td>
-                                <a href="<%= job['job-link'] %>" target="_blank" rel="noopener noreferrer">Apply Now</a>
+                                <a class="green-button" href="<%= job['job-link'] %>" target="_blank" rel="noopener noreferrer">Apply Now</a>
                             </td>
                         </tr>
                 <% }}); %>
@@ -64,15 +64,30 @@
     </footer>
 <script>
     new DataTable('#job-table', {
-        scrollX: true,
-        order: [[3, 'desc']], // order by jobs that are expiring soon
-        columnDefs: [
-            {
-                // Apply Now column
-                targets: 5,
-                // Disable sorting
-                orderable: false
+        responsive: {
+            details: {
+                // Whole row control so you can tap anywhere on the job row
+                type: 'column',
+                target: 'tr',
+                // Use the DataTables modal to pop up the job details
+                display: DataTable.Responsive.display.modal(),
+                // Custom renderer so the popup shows every column, even ones you can already see
+                renderer: function (api, rowIndex, columns) {
+                    let details = '';
+                    for (const column of columns) {
+                        details += `<p><strong>${column.title}:</strong> ${column.data}</p>`;
+                    }
+                    return details;
+                }
             }
+        },
+        // Sort by Apply By (column 3), latest date first
+        order: [[3, 'desc']],
+        columnDefs: [
+            // Put the Responsive arrow next to the job title
+            { targets: 0, className: 'dtr-control' },
+            // No need to sort the Apply Now links
+            { targets: 5, orderable: false }
         ]
     });
 </script>
