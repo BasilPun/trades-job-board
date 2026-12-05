@@ -69,19 +69,32 @@
                 // Whole row control so you can tap anywhere on the job row
                 type: 'column',
                 target: 'tr',
-                // Use the DataTables modal to pop up the job details
-                display: DataTable.Responsive.display.modal(),
-                // Custom renderer so the popup shows every column, even ones you can already see
+                // Use the job title as the modal heading
+                display: DataTable.Responsive.display.modal({
+                    header: function (row) {
+                        return row.data()[0];
+                    }
+                }),
+                // Custom renderer for the job details and Apply Now button
                 renderer: function (api, rowIndex, columns) {
                     let details = '';
                     for (const column of columns) {
-                        details += `<p><strong>${column.title}:</strong> ${column.data}</p>`;
+                        // The title is already in the heading
+                        if (column.columnIndex === 0) {
+                            continue;
+                        }
+                        // Give Apply Now its own line without a label
+                        if (column.columnIndex === 5) {
+                            details += `<p class="job-detail">${column.data}</p>`;
+                        } else {
+                            details += `<p class="job-detail"><strong>${column.title}:</strong> ${column.data}</p>`;
+                        }
                     }
                     return details;
                 }
             }
         },
-        // Sort by Apply By (column 3), latest date first
+        // Sort by Apply By, latest date first
         order: [[3, 'desc']],
         columnDefs: [
             // Put the Responsive arrow next to the job title
