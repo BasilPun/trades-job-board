@@ -31,7 +31,7 @@ header {
     background-color: white;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 50px;
+    padding: 0 1rem 0 0;
     border-bottom: 1px solid black;
 }
 
@@ -77,6 +77,12 @@ header nav .green-button:focus-visible {
     display: flex;
     align-items: center;
     gap: 1rem;
+}
+
+/* Orange hover for the logo box */
+.site-name:hover,
+.site-name:focus-visible {
+    background-color: var(--sunrise-orange);
 }
 
 /****** banner stuff ******/
@@ -130,8 +136,9 @@ header nav .green-button:focus-visible {
     text-decoration: none;
 }
 
-.green-button:hover {
-    background-color: rgb(0, 56, 0);
+.green-button:hover,
+.green-button:focus-visible {
+    background-color: var(--sunrise-orange);
 }
 
 .back-link {
@@ -145,7 +152,8 @@ header nav .green-button:focus-visible {
 footer {
     text-align: center;
     padding: 1.5rem;
-    border-top: 1px solid #ccc;
+    background-color: #333333;
+    color: white;
     margin-top: auto;
 }
 
@@ -160,7 +168,15 @@ footer {
         height: 130px;
     }
 
-    header,
+    /* Keep the header on one row until it runs out of room */
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 1rem;
+        padding: 0 1rem 0 0;
+    }
+
+    /* Stack the form sections on smaller screens */
     main #add-job-form,
     main #date-box,
     main #location-box-2,
@@ -201,5 +217,18 @@ footer {
         width: 100%;
         min-width: 0;
         overflow-x: auto;
+    }
+}
+
+/* Put the logo and nav on separate rows on narrow phones */
+@media (max-width: 480px) {
+    header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .site-name {
+        justify-content: center;
     }
 }
