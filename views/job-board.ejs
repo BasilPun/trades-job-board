@@ -39,6 +39,7 @@
 
             <tbody>
                 <% const current_date = new Date(); %>
+                <% const jobTypeLabels = { 'part-time': 'Part Time', 'full-time': 'Full Time' }; %>
                 <% jobs.forEach(job => { %>
                     <% const end_date = new Date(job['end-date']); %>
                     <% const time_difference = end_date - current_date; %>
@@ -53,7 +54,7 @@
                                 <% if (job['job-type'] == null){ %>
                                     <p id = "no-job-type">Not specified</p>
                                 <% }else{ %>
-                                <%= job['job-type']%>
+                                <%= jobTypeLabels[String(job['job-type']).toLowerCase()] || job['job-type'] %>
                                 <% } %>
                             </td>
                             <td data-order="<%= end_date.getTime() %>" >
