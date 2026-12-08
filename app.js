@@ -110,7 +110,7 @@ app.get('/add-job', requireLogin, async(req, res) =>{
         const [trades] = await pool.query('SELECT name FROM trades ORDER BY name ASC');
     
         //give all states data first. cities will be loaded dynamically.
-        res.render('add-job', { states });
+        res.render('add-job', { states, trades });
     } catch(err) {
         console.error('Error fetching states:', err.message);
         res.render('add-job', { states: [], trades: [] });
