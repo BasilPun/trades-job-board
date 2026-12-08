@@ -5,8 +5,12 @@
     </a>
     <nav>
         <a href="/trades" class="green-button">Explore Trades</a>
-        <a href="/login" id="login" class="green-button">Login</a>
-        <a href="/add-job" id="add-job" class="green-button">Add Job</a>
+        <% if (loggedIn) { %>
+            <a href="/logout" id="logout" class="green-button">Logout</a>
+            <a href="/add-job" id="add-job" class="green-button">Add Job</a>
+        <% } else { %>
+            <a href="/login" id="login" class="green-button">Login</a>
+        <% } %>
     </nav>
 </header>
 

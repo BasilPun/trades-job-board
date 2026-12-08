@@ -46,6 +46,15 @@ function requireLogin(req, res, next) {
     }
 }
 
+// Function to pass login status to all views
+function passLoginStatus(req, res, next) {
+    res.locals.loggedIn = req.session.loggedIn || false;
+    next();
+}
+
+// Pass the function to each view
+app.use(passLoginStatus);
+
 
 app.get('/', (req, res) =>{
     res.render('home');
@@ -85,7 +94,7 @@ app.post('/login', (req, res) => {
 
 app.get('/logout', (req, res) => {
     req.session.destroy(() => {
-        res.redirect('/login');
+        res.redirect('/');
     });
 });
 
