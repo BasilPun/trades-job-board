@@ -35,6 +35,23 @@ main{
     text-align: center;
 }
 
+#view-all-jobs {
+    display: inline-block;
+    background-color: var(--ever-green);
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+}
+
+#view-all-jobs:hover {
+    background-color: var(--sunrise-orange);
+    color: white;
+}
+
 /* MOBILE! */
 @media (max-width: 600px) {
 
