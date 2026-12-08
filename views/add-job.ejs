@@ -109,11 +109,9 @@
                 <label for="trade">Select a Trade:</label>
                 <select id="trade" name="trade" required>
                     <option value="none" disabled selected>Choose a trade</option>
-                    <option value="welding">Welding</option>
-                    <option value="automotive">Automotive</option>
-                    <option value="manufacturing">Manufacturing</option>
-                    <option value="carpentry">Carpentry</option>
-                    <option value="mechatronics">Mechatronics</option>
+                    <% trades.forEach(trade => { %>
+                        <option value="<%= trade.name %>"><%= trade.name %></option>
+                    <% }); %>
                 </select>
                 <span class = "err" id = "err-trade">Select a trade</span>
             </div>

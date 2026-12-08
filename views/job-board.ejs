@@ -17,6 +17,14 @@
     <%- include('partials/header', { bannerTitle: `${selectedTrade} Job Board` }) %>
     <main>
         <a href="/" class="back-link">← Back to Specializations</a>
+
+        <div id="trade-filter-buttons">
+            <a href="/job-board?trade=all-trades" class="trade-btn">All Trades</a>
+            <% trades.forEach(trade => { %>
+                <a href="/job-board?trade=<%= trade.name %>" class="trade-btn"><%= trade.name %></a>
+            <% }); %>
+        </div>
+
         <table id="job-table" class="display">
             <thead>
                 <tr>
@@ -68,7 +76,7 @@
         <p>Green River College — Trades Job Board</p>
     </footer>
 <script>
-    new DataTable('#job-table', {
+    let table = new DataTable('#job-table', {
         responsive: {
             details: {
                 // Whole row control so you can tap anywhere on the job row

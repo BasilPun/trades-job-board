@@ -105,10 +105,17 @@ app.get('/logout', (req, res) => {
 });
 
 app.get('/add-job', requireLogin, async(req, res) =>{
-    const states = await getStatesOfCountry('US');
+    try{
+        const states = await getStatesOfCountry('US');
+        const [trades] = await pool.query('SELECT name FROM trades ORDER BY name ASC');
+    
+        //give all states data first. cities will be loaded dynamically.
+        res.render('add-job', { states });
+    } catch(err) {
+        console.error('Error fetching states:', err.message);
+        res.render('add-job', { states: [], trades: [] });
+    }
 
-    //give all states data first. cities will be loaded dynamically.
-    res.render('add-job', { states });
 });
 
 //route to get cities dynamically. 
@@ -194,9 +201,9 @@ app.get('/job-board', async(req,res) =>{
 
     try {
         const [jobs] = await pool.query('SELECT * FROM jobs ORDER BY timestamp DESC');
-        console.log(jobs);
+        const [trades] = await pool.query('SELECT name FROM trades ORDER BY name ASC');
 
-        res.render('job-board', {selectedTrade, jobs});
+        res.render('job-board', {selectedTrade, jobs, trades});
     } catch(err) {
         console.error('Database error ', err);
         res.status(500).send('Database error occurred.')
