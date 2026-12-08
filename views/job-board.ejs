@@ -100,7 +100,13 @@
             { targets: 0, className: 'dtr-control' },
             // No need to sort the Apply Now links
             { targets: 5, orderable: false }
-        ]
+        ],
+        language: {
+            emptyTable: "No job postings available at the moment.",
+            zeroRecords: `No job postings match your search.Try
+                <a id = "indeed" href="https://www.indeed.com/" target="_blank">Indeed</a>
+                for more opportunities.`
+        }
     });
 </script>
 </body>

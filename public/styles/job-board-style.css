@@ -82,6 +82,11 @@ h1 {
     margin-top: 0.25rem;
 }
 
+#indeed {
+    all: revert !important;
+    cursor: pointer !important;
+}
+
 @media (max-width: 600px) {
     main {
         padding: 1rem;
