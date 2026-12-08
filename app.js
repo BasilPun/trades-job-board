@@ -10,7 +10,7 @@ dotenv.config();
 import session from 'express-session';
 
 // city and state data
-import {getCitiesOfState} from '@countrystatecity/countries';
+import { getCitiesOfState, getStatesOfCountry } from '@countrystatecity/countries';
 
 // Create a connection pool for sql
 const pool = mysql2.createPool({
@@ -90,10 +90,16 @@ app.get('/logout', (req, res) => {
 });
 
 app.get('/add-job', requireLogin, async(req, res) =>{
-    const states = "WA";
-    const wa_cities = await getCitiesOfState('US', 'WA');
+    const states = await getStatesOfCountry('US');
 
-    res.render('add-job', {states, wa_cities});
+    //give all states data first. cities will be loaded dynamically.
+    res.render('add-job', { states });
+});
+
+//route to get cities dynamically. 
+app.get('/cities/:state', async (req, res) => {
+    const cities = await getCitiesOfState('US', req.params.state);
+    res.json(cities);
 });
 
 //show city only once state has been chosen to populate data needed

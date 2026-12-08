@@ -46,6 +46,12 @@ document.querySelector('#add-job-form').onsubmit = () =>{
         isValid = false;
     }
 
+    let job_state = document.querySelector('#job-state').value.trim();
+    if (job_state == "none") {
+        document.querySelector('#err-job-state').style.display = "block";
+        isValid = false;
+    }
+
     //part-time / full-time 
     // let hour_type_selected = false;
     // let job_type = document.getElementsByName("job-type");
@@ -71,3 +77,20 @@ function clearErrors(){
         errors[i].style.display = "none";
     }
 }
+
+const state = document.getElementById("job-state");
+const city = document.getElementById("job-city");
+
+//whenever state's value is changes, fetch the response and dynamically re-create 
+//the selector accordingly. 
+state.addEventListener("change", async function() {
+
+    const response = await fetch(`/cities/${state.value}`);
+    const cities = await response.json();
+
+    city.innerHTML = '<option value="none">Select City</option>';
+
+    cities.forEach(item => {
+        city.innerHTML += `<option value="${item.name}">${item.name}</option>`;
+    });
+});
