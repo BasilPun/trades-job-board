@@ -114,7 +114,7 @@ app.get('/cities/:state', async (req, res) => {
 //show city only once state has been chosen to populate data needed
 
 
-app.post('/add-job-summary', async(req, res) =>{
+app.post('/add-job-summary', requireLogin, async(req, res) =>{
     const job = req.body;
 
     job.timestamp = new Date();
