@@ -103,9 +103,9 @@
         order: [[3, 'desc']],
         columnDefs: [
             // Put the Responsive arrow next to the job title
-            { targets: 0, className: 'dtr-control' },
+            { targets: 0, className: 'dtr-control', responsivePriority: 2 },
             // No need to sort the Apply Now links
-            { targets: 5, orderable: false }
+            { targets: 5, orderable: false, responsivePriority: 1}
         ],
         language: {
             emptyTable: "No job postings available at the moment.",
