@@ -42,7 +42,7 @@
                             <td> <%= job['job-title']%> </td>
                             <td> <%= job['company-name']%> </td>
                             <td><%= job['job-type']%></td>
-                            <td>
+                            <td data-order="<%= end_date.getTime() %>" >
                                 <%= new Date(job['end-date']).toDateString() %>
                                 <% if (expiring_soon){ %>
                                     <p id = "expiring-soon-message">Expiring Soon!</p>
