@@ -6,24 +6,22 @@
     <link rel="stylesheet" href="/styles/login.css">
 </head>
 <body>
-    <% if (error) { %>
-        <p class="login-error"><%= error %></p>
-    <% } %>
-
     <%- include('partials/header', { bannerTitle: 'Login' }) %>
     <main>
         <form id="login-form" action="/login" method="post">
             <div class="login-username-container">
                 <label for="username">Username</label>
                 <input type="text" id="username" name="username">
-                <span class="err" id="err-username">Username is required</span>
             </div>
 
             <div class="login-password-container">
                 <label for="password">Password</label>
                 <input type="password" id="password" name="password">
-                <span class="err" id="err-password">Password is required</span>
             </div>
+            
+            <% if (error) { %>
+                <p class="err"><%= error %></p>
+            <% } %>
 
             <button type="submit" id="login-button" class="green-button">Login</button>
         </form>

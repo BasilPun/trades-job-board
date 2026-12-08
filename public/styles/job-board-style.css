@@ -87,6 +87,11 @@ h1 {
     cursor: pointer !important;
 }
 
+#no-job-type {
+    color: #808080;
+    font-style: italic;
+}
+
 @media (max-width: 600px) {
     main {
         padding: 1rem;
