@@ -110,7 +110,7 @@
                 <select id="trade" name="trade" required>
                     <option value="none" disabled selected>Choose a trade</option>
                     <% trades.forEach(trade => { %>
-                        <option value="<%= trade.name %>"><%= trade.name %></option>
+                        <option value="<%= trade.name %>"><%= trade.name.charAt(0).toUpperCase() + trade.name.slice(1) %></option>
                     <% }); %>
                 </select>
                 <span class = "err" id = "err-trade">Select a trade</span>
