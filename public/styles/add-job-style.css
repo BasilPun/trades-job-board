@@ -96,12 +96,11 @@ main{
 #trade-box,
 #job-title-box,
 #job-desc-box,
-#compensation-box,
 #job-state-box,
 #job-city-box,
 #link-box,
-#start-date-box,
-#end-date-box {
+#end-date-box,
+#company-name-box {
     display: flex;
     flex-direction: column;
 }
