@@ -66,7 +66,10 @@ app.get('/trades', (req, res) => {
 })
 
 app.get('/login', (req, res) =>{
-    res.render('login', { error: null });
+    res.render('login', { error: null, 
+                          username: '',
+                          password: ''
+                        });
 });
 
 app.post('/login', (req, res) => {
@@ -88,7 +91,10 @@ app.post('/login', (req, res) => {
         // Wrong username or password - show the form again with an error
         // Note: we don't say WHICH one was wrong. That would give an
         // attacker a hint (e.g., "the username is right, keep guessing").
-        res.render('login', { error: 'Invalid username or password.' });
+        res.render('login', { error: 'Invalid username or password.',
+                                     username: username,
+                                     password: password
+         });
     }
 });
 

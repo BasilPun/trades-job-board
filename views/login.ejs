@@ -11,12 +11,12 @@
         <form id="login-form" action="/login" method="post">
             <div class="login-username-container">
                 <label for="username">Username</label>
-                <input type="text" id="username" name="username">
+                <input type="text" id="username" name="username" value="<%= username || '' %>">
             </div>
 
             <div class="login-password-container">
                 <label for="password">Password</label>
-                <input type="password" id="password" name="password">
+                <input type="password" id="password" name="password" value="<%= password || '' %>">
             </div>
             
             <% if (error) { %>
