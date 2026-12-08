@@ -35,7 +35,7 @@ main{
     text-align: center;
 }
 
-#view-all-jobs {
+#all-trades {
     display: inline-block;
     background-color: var(--ever-green);
     color: white;
@@ -47,7 +47,7 @@ main{
     white-space: nowrap;
 }
 
-#view-all-jobs:hover {
+#all-trades:hover {
     background-color: var(--sunrise-orange);
     color: white;
 }
