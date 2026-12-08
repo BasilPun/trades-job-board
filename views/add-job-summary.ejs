@@ -18,16 +18,15 @@
             <p>Job title: <%= job['job-title'] %></p>
             <p>Company name: <%= job['company-name'] %></p>
             <p>Trade: <%= job['trade'] %></p>
-            <p>Compensation: <%= job['compensation'] %></p>
-            <p>Job Description: <%= job['job-desc'] %></p>
-            <p>Job type: <%= job['job-type'] %></p>
+            <p>Job Description: <%= job['job-desc'] || "Not specified"%></p>
+            <p>Job type: <%= job['job-type'] || "Not Specified" %></p>
         </div>
         <div id = "specifics">
             <h2>Important Specifics</h2>
             <p>Apply by: <%= job['end-date']%></p>
             <p>Job location: <%= job['job-location'] %></p>
             <p>Job link: <%= job['job-link'] %></p>
-            <p>Data created at: <%=job['timestamp'].toLocaleString()%></p>
+            <p>Data created at: <%=job['timestamp'].toDateString()%></p>
         </div>
 
          <div id="button-box">
