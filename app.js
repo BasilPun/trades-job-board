@@ -118,14 +118,12 @@ app.get('/add-job', requireLogin, async(req, res) =>{
 
 });
 
-//route to get cities dynamically. 
+// Route to get cities dynamically. 
+// Show cities only once state has been chosen to populate data needed
 app.get('/cities/:state', async (req, res) => {
     const cities = await getCitiesOfState('US', req.params.state);
     res.json(cities);
 });
-
-//show city only once state has been chosen to populate data needed
-
 
 app.post('/add-job-summary', requireLogin, async(req, res) =>{
     const job = req.body;
@@ -137,8 +135,6 @@ app.post('/add-job-summary', requireLogin, async(req, res) =>{
     const city = job['job-city'];
     job['job-location'] = `${city}, ${state}`;
 
-    console.log(job);
-
     //internship logic. turn it into boolean
     if (job['is_internship'] == 'internship') {
         job['is_internship'] = true;
@@ -146,7 +142,7 @@ app.post('/add-job-summary', requireLogin, async(req, res) =>{
         job['is_internship'] = false;
     }
 
-    // Define SQL query to INSERT the new job. TODO: DROP: jobage, isecpired.
+    // Define SQL query to INSERT the new job.
     const sql = `INSERT INTO jobs (trade, \`job-title\`, \`company-name\`, \`job-desc\`, \`job-type\`, is_internship,
         \`end-date\`, \`job-location\`, \`job-link\`, timestamp)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
@@ -170,7 +166,6 @@ app.post('/add-job-summary', requireLogin, async(req, res) =>{
 
     // Get the ID from the newly inserted row
     job.id = result.insertId;
-    console.log("A new row was inserted with ID " + job.id);
 
     res.render('add-job-summary', {job});
 });
@@ -185,7 +180,6 @@ app.get('/admin', requireLogin, async(req, res) =>{
 
     try {
         const [jobs] = await pool.query('SELECT * FROM jobs ORDER BY timestamp DESC');
-        console.log(jobs);
         
         res.render('admin', {jobs});
     } catch(err) {
