@@ -1,3 +1,9 @@
+/* Remove default browser body margins and padding */
+body {
+    margin: 0;
+    padding: 0;
+}
+
 body > main {
     box-sizing: border-box;
     width: calc(100% - 2rem);

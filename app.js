@@ -168,11 +168,8 @@ app.post('/add-job-summary', requireLogin, async(req, res) =>{
     res.render('add-job-summary', {job});
 });
 
-app.post('/login', (req, res) =>{
-    const user = req.body;
-    user.timestamp = new Date();
-    loginInfo.push(user);
-    res.redirect('/');
+app.get('/add-job-summary', requireLogin, (req, res) => {
+    res.redirect('/add-job');
 });
 
 const loginInfo = [];
