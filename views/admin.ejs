@@ -31,13 +31,22 @@
             </thead>
             <tbody>
                 <% jobs.forEach(job => { %>
+                    <% const end_date = new Date(job['end-date']); %>
                     <tr>
                         <td><%= job['trade']%></td>
                         <td> <%= job['job-title']%> </td>
                         <td><%= job['company-name']%></td>
                         <td><%= job['job-desc']%></td>
-                        <td><%= job['job-type']%></td>
-                        <td><%= new Date(job['end-date']).toDateString() %></td>
+                        <td>
+                            <% if (job['job-type'] == null){ %>
+                                    <p id = "no-job-type">Not specified</p>
+                                <% }else{ %>
+                                <%= job['job-type']%>
+                            <% } %>
+                        </td>
+                        <td data-order="<%= end_date.getTime() %>">
+                            <%= end_date.toDateString() %>
+                        </td>
                         <td><%= job['job-location']%></td>
                         <td><%= job['job-link']%></td>
                         <td><%= new Date(job['timestamp']).toDateString() %></td>
